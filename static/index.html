@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered fashion outfit generator with real-time recommendations">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>Fashion AI Outfit Generator</title>
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">✨ Fashion AI</h1>
+                <nav class="nav">
+                    <button class="nav-btn" onclick="showSection('upload')">Upload</button>
+                    <button class="nav-btn" onclick="showSection('wardrobe')">Wardrobe</button>
+                    <button class="nav-btn" onclick="showSection('shared')">Collaborate</button>
+                    <button class="nav-btn" onclick="showSection('analytics')">Analytics</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section id="upload-section" class="section active">
+                <div class="upload-container">
+                    <h2 class="section-title">Upload Your Clothing Item</h2>
+                    
+                    <div class="filters-panel glass-panel">
+                        <div class="filter-group">
+                            <label>Occasion:</label>
+                            <select id="occasion-filter" class="filter-select">
+                                <option value="casual">Casual</option>
+                                <option value="work">Work</option>
+                                <option value="party">Party</option>
+                                <option value="formal">Formal</option>
+                                <option value="sport">Sport</option>
+                                <option value="beach">Beach</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="dinner">Dinner</option>
+                                <option value="gym">Gym</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Budget:</label>
+                            <select id="budget-filter" class="filter-select">
+                                <option value="low">Budget-Friendly</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">Premium</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Style:</label>
+                            <select id="style-filter" class="filter-select">
+                                <option value="casual">Casual</option>
+                                <option value="formal">Formal</option>
+                                <option value="sporty">Sporty</option>
+                                <option value="elegant">Elegant</option>
+                                <option value="vintage">Vintage</option>
+                                <option value="modern" selected>Modern</option>
+                                <option value="bohemian">Bohemian</option>
+                                <option value="smart-casual">Smart-Casual</option>
+                                <option value="streetwear">Streetwear</option>
+                                <option value="minimalist">Minimalist</option>
+                                <option value="athletic">Athletic</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Weather Preference:</label>
+                            <select id="weather-filter" class="filter-select">
+                                <option value="">All Weather</option>
+                                <option value="Hot">☀️ Hot (30°C+)</option>
+                                <option value="Warm">🌤️ Warm (20-30°C)</option>
+                                <option value="Cool">🍂 Cool (10-20°C)</option>
+                                <option value="Cold">❄️ Cold (<10°C)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="dropzone glass-panel" id="dropzone">
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                        <div class="dropzone-content">
+                            <div class="upload-icon">📸</div>
+                            <h3>Drag & Drop Your Image</h3>
+                            <p>or click to browse</p>
+                            <p class="supported-formats">Supported: JPG, PNG, WEBP (max 16MB)</p>
+                        </div>
+                        <img id="preview-image" class="preview-image" style="display:none">
+                    </div>
+
+                    <div id="processing-status" class="processing-status" style="display:none">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <p class="status-message"></p>
+                    </div>
+
+                    <div id="results-container" style="display:none">
+                        <div class="analysis-results glass-panel">
+                            <h3>AI Analysis Results</h3>
+                            <div id="analysis-content"></div>
+                            <div id="color-palette" class="color-palette"></div>
+                        </div>
+
+                        <div class="recommendations-container">
+                            <h3>Outfit Recommendations</h3>
+                            <div id="recommendations-grid" class="recommendations-grid"></div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="exportOutfit('image')">📥 Export as Image</button>
+                            <button class="btn-primary" onclick="exportOutfit('pdf')">📄 Export as PDF</button>
+                            <button class="btn-secondary" onclick="resetUpload()">🔄 Upload Another</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="wardrobe-section" class="section">
+                <div class="wardrobe-container">
+                    <h2 class="section-title">Your Virtual Wardrobe</h2>
+                    <div id="wardrobe-grid" class="wardrobe-grid"></div>
+                </div>
+            </section>
+
+            <section id="shared-section" class="section">
+                <div class="shared-container">
+                    <h2 class="section-title">Collaborative Styling Session</h2>
+                    
+                    <div class="glass-panel" style="margin-bottom: 20px;">
+                        <h3>Create or Join a Session</h3>
+                        <div class="form-group">
+                            <input type="text" id="session-name" placeholder="Session Name" class="input-field">
+                            <input type="text" id="user-name" placeholder="Your Name" class="input-field">
+                            <button class="btn-primary" onclick="joinSharedSession()">Join Session</button>
+                        </div>
+                    </div>
+
+                    <div id="shared-status" class="glass-panel" style="display:none">
+                        <h3>Active Session: <span id="active-session-id"></span></h3>
+                        <div id="session-users"></div>
+                        <button class="btn-secondary" onclick="leaveSharedSession()">Leave Session</button>
+                    </div>
+
+                    <div id="shared-outfits" class="recommendations-grid"></div>
+                </div>
+            </section>
+
+            <section id="analytics-section" class="section">
+                <div class="analytics-container">
+                    <h2 class="section-title">Your Style Analytics</h2>
+                    <div id="analytics-content" class="analytics-grid"></div>
+                </div>
+            </section>
+        </main>
+
+        <div id="connection-status" class="connection-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Connecting...</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
